@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE student SYSTEM "student.dtd">
+
+<student>
+  <age>20</age>
+  <name>Solomon</name>
+  <course>Computer Science</course>
+
+</student>

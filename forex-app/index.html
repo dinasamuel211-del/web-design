@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forex Exchange</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <span class="page-label">Live Exchange Rates</span>
+      <h1 class="page-title">Currency Converter</h1>
+      <p class="page-sub">
+        Real-time foreign exchange rates powered by ExchangeRate-API. Enter an
+        amount and pick your currencies.
+      </p>
+    </div>
+
+    <!-- MAIN CARD -->
+    <div class="card">
+      <!-- AMOUNT INPUT -->
+      <label class="amount-label" for="amount">Amount</label>
+      <div class="amount-wrap">
+        <input
+          type="number"
+          id="amount"
+          class="amount-input"
+          value="100"
+          min="0"
+          step="any"
+          placeholder="100"
+        />
+      </div>
+
+      <!-- FROM / SWAP / TO -->
+      <div class="currency-row">
+        <div class="select-wrap">
+          <label for="from-currency">From</label>
+          <select id="from-currency" class="currency-select"></select>
+        </div>
+        <button
+          class="swap-btn"
+          onclick="swapCurrencies()"
+          title="Swap currencies"
+        >
+          ⇄
+        </button>
+        <div class="select-wrap">
+          <label for="to-currency">To</label>
+          <select id="to-currency" class="currency-select"></select>
+        </div>
+      </div>
+
+      <!-- ERROR MESSAGE -->
+      <div class="error-box" id="error-box">
+        ⚠️ <span id="error-msg">Something went wrong. Please try again.</span>
+      </div>
+
+      <!-- RESULT -->
+      <div class="result-box" id="result-box">
+        <div class="result-label">Converted Amount</div>
+        <div class="result-amount" id="result-amount">—</div>
+        <div class="result-rate" id="result-rate">Rate: —</div>
+      </div>
+
+      <!-- CONVERT BUTTON -->
+      <button class="convert-btn" id="convert-btn" onclick="convert()">
+        <span class="spinner" id="spinner"></span>
+        <span id="btn-text">Convert</span>
+      </button>
+
+      <hr class="divider" />
+
+      <!-- POPULAR PAIRS -->
+      <div class="pairs-section">
+        <div class="pairs-label">Popular pairs — click to use</div>
+        <div class="pairs-grid" id="pairs-grid">
+          <div class="pair-chip" onclick="quickPair('USD', 'EUR')">
+            <span class="pair-name">USD → EUR</span>
+            <span class="pair-rate loading-rate" id="rate-USD-EUR">...</span>
+          </div>
+          <div class="pair-chip" onclick="quickPair('USD', 'GBP')">
+            <span class="pair-name">USD → GBP</span>
+            <span class="pair-rate loading-rate" id="rate-USD-GBP">...</span>
+          </div>
+          <div class="pair-chip" onclick="quickPair('EUR', 'JPY')">
+            <span class="pair-name">EUR → JPY</span>
+            <span class="pair-rate loading-rate" id="rate-EUR-JPY">...</span>
+          </div>
+          <div class="pair-chip" onclick="quickPair('USD', 'RWF')">
+            <span class="pair-name">USD → RWF</span>
+            <span class="pair-rate loading-rate" id="rate-USD-RWF">...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <p class="page-footer">
+      Rates from
+      <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener"
+        >ExchangeRate-API</a
+      >
+      (free tier) · Updated daily<br />
+      For educational purposes only — not financial advice.
+    </p>
+
+    <script src="script.js"></script>
+  </body>
+</html>
